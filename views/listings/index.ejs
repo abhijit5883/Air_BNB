@@ -1,0 +1,177 @@
+
+
+<% layout('/layouts/boilerplate') -%>
+<div id="filters">
+
+  <div class="filters-wrapper">
+
+    <a href="/listings?category=Trending" class="filter-item">
+      <i class="fa-solid fa-fire"></i>
+      <span>Trending</span>
+    </a>
+
+    <a href="/listings?category=Beach" class="filter-item">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <span>Beach</span>
+    </a>
+
+    <a href="/listings?category=Mountain" class="filter-item">
+      <i class="fa-solid fa-mountain"></i>
+      <span>Mountain</span>
+    </a>
+
+    <a href="/listings?category=Rooms" class="filter-item">
+      <i class="fa-solid fa-bed"></i>
+      <span>Rooms</span>
+    </a>
+
+    <a href="/listings?category=Luxury" class="filter-item">
+      <i class="fa-solid fa-gem"></i>
+      <span>Luxury</span>
+    </a>
+
+    <a href="/listings?category=Camping" class="filter-item">
+      <i class="fa-solid fa-campground"></i>
+      <span>Camping</span>
+    </a>
+
+    <a href="/listings?category=Pool" class="filter-item">
+      <i class="fa-solid fa-water-ladder"></i>
+      <span>Pool</span>
+    </a>
+
+    <a href="/listings?category=City" class="filter-item">
+      <i class="fa-solid fa-city"></i>
+      <span>City</span>
+    </a>
+    <a href="/listings?category=Countryside" class="filter-item">
+      <i class="fa-solid fa-tree"></i>
+      <span>Countryside</span>
+    </a>
+
+    <a href="/listings?category=PetFriendly" class="filter-item">
+     <i class="fa-solid fa-paw"></i>
+     <span>Pet-Friendly</span>
+   </a>
+    <div class="tax-toggle d-flex align-items-center">
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+    <label class="form-check-label ms-2" for="switchCheckDefault">
+      Display total after taxes
+    </label>
+  </div>
+</div>
+    </div>
+  </div>
+
+</div>
+<div class="container mt-4">
+  <div class="row g-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+    
+
+    <% for(let listing of allListings){ %>
+
+    <div class="col">
+      <a href="/listings/<%= listing._id%>" class="text-decoration-none text-dark">
+
+        <div class="card listing-card border-0 shadow-sm">
+
+          <!-- Image Section -->
+          <div class="position-relative">
+
+            <img
+              src="<%= listing.image.url%>"
+              class="card-img-top rounded-4"
+              alt="listing_image"
+              style="height: 18rem; object-fit: cover;"
+            />
+
+            <!-- Wishlist Icon -->
+            <div class="position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-heart fs-5 text-white bg-dark bg-opacity-50 p-2 rounded-circle"></i>
+            </div>
+
+            <!-- New Badge -->
+            <div class="position-absolute bottom-0 start-0 m-3">
+              <span class="badge bg-light text-dark px-3 py-2 rounded-pill shadow-sm">
+                New
+              </span>
+            </div>
+
+          </div>
+          
+
+          <!-- Card Body -->
+          <div class="card-body px-1">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+              <h6 class="mb-1 fw-semibold">
+                <%= listing.title %>
+              </h6>
+
+            </div>
+            <% if (listing.avgRating) { %>
+        <p class="mb-1">
+        <i class="fa-solid fa-star text-danger"></i>
+        <%= listing.avgRating %>
+        <span class="text-muted small">
+          (<%= listing.reviews.length %> reviews)
+          </span>
+        </p>
+        <% } %>
+
+            <!-- Location -->
+            <p class="text-muted mb-1 small">
+              <i class="fa-solid fa-location-dot"></i>
+              <%= listing.location %>
+            </p>
+
+            <!-- Price -->
+            <p class="fw-semibold mb-0">
+
+  <span class="base-price">
+    ₹<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
+  </span>
+
+  <% if(listing.price){ %>
+    <span class="total-price d-none text-success">
+      ₹<%= (listing.price * 1.18).toLocaleString("en-IN") %>
+    </span>
+  <% } %>
+
+  <span class="fw-normal text-muted"> / night</span>
+
+</p>
+
+          </div>
+        </div>
+
+      </a>
+    </div>
+
+    <% } %>
+
+  </div>
+</div>
+
+<script>
+  let taxSwitch = document.getElementById("switchCheckDefault");
+
+  taxSwitch.addEventListener("change", function () {
+
+    let basePrices = document.querySelectorAll(".base-price");
+    let totalPrices = document.querySelectorAll(".total-price");
+
+    if (this.checked) {
+      // Show total price, hide base price
+      basePrices.forEach(price => price.classList.add("d-none"));
+      totalPrices.forEach(price => price.classList.remove("d-none"));
+    } else {
+      // Show base price, hide total price
+      basePrices.forEach(price => price.classList.remove("d-none"));
+      totalPrices.forEach(price => price.classList.add("d-none"));
+    }
+
+  });
+</script>
